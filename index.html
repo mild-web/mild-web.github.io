@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Project page for the MILD paper, providing supplementary real-world task videos, sensor views, scene variants, and qualitative trajectory materials.">
+  <meta name="description" content="MILD and AprilVINS: manipulation localization, trajectory comparisons, and open Insta360 X5 capture tools and sensor calibration results.">
   <title>Towards Accurate End-Effector Localization for UMI-Style Robotic Manipulation Teaching</title>
   <link rel="stylesheet" href="assets/css/styles.css?v=20260919-simple-v1">
   <link rel="stylesheet" href="assets/css/comparison.css?v=20261012-reason-labels-v8">
@@ -62,6 +62,7 @@
       <summary>Start your own millimeter-level UMI localization</summary>
       <div class="contents-subitems">
         <a href="#print-apriltags">Prepare AprilTags</a>
+        <a href="#x5-calibration">Insta360 X5 calibration</a>
       </div>
     </details>
   </nav>
@@ -116,9 +117,10 @@
           <button class="section-toggle" type="button" aria-expanded="true" aria-controls="sensor-setup-content" aria-label="Collapse sensor setup"></button>
         </p>
         <p>
-          This section will summarize the recommended camera, IMU, robot TCP,
-          and calibration layout for reproducing the MILD-style acquisition
-          setup.
+          Sensor configurations for MILD-style acquisition. We release the
+          <a href="#x5-calibration">Insta360 X5 reference calibration</a>, including
+          camera intrinsics, camera–IMU extrinsics, timing, and measured IMU noise
+          parameters, to support reproducible visual–inertial localization.
         </p>
       </div>
       <div class="section-content" id="sensor-setup-content">
@@ -130,7 +132,7 @@
             </div>
             <div class="sensor-card-body">
               <h3>Insta360 X5 panoramic camera</h3>
-              <p class="sensor-config-line">Dual fisheye lenses and 6-axis gyroscope.</p>
+              <p class="sensor-config-line">Dual fisheye lenses and a 6-axis IMU.</p>
             </div>
           </article>
 
@@ -210,13 +212,35 @@
           </div>
           <p class="apriltag-placement-note">• After printing, mount the tags on small indicator stands or attach them within the camera field of view.</p>
         </section>
+        <section id="x5-calibration" aria-labelledby="x5-calibration-title">
+          <h3 id="x5-calibration-title">Open Insta360 X5 sensor calibration</h3>
+          <p>
+            We provide the calibrated dual-fisheye camera models and camera–IMU
+            extrinsics used by the MILD / AprilVINS reference pipeline, its time-offset
+            setting, and IMU noise parameters measured from a two-hour static recording.
+            The release includes calibration files, source reports, and the recording
+            and conversion tools needed to prepare AprilVINS sensor input.
+          </p>
+          <p>
+            The reference profile uses unstitched 3840 × 1920 video, two native
+            1920 × 1920 fisheye views, and nominal 30 Hz video / 500 Hz IMU delivery.
+            For another X5 or image mode, verify the calibration before an accuracy-sensitive experiment.
+          </p>
+          <p>
+            <a class="button compact" href="https://github.com/Zjj587/MILD-AprilVINS/tree/main/capture/x5/calibration/x5_1920">View calibration files</a>
+          </p>
+          <p>
+            Follow the <a href="https://github.com/Zjj587/MILD-AprilVINS/blob/main/capture/x5/README.md">X5 recording guide</a>
+            to save a session and convert it into synchronized stereo images and IMU data.
+          </p>
+        </section>
       </div>
     </section>
 
   </main>
 
   <footer class="footer">
-    <span>Dataset, code, and additional details will be released after paper acceptance.</span>
+    <span>X5 capture tools and calibration files are <a href="https://github.com/Zjj587/MILD-AprilVINS">available on GitHub</a>. Further dataset and estimator releases will follow.</span>
   </footer>
   <a class="back-to-top-float" href="#top" aria-label="Back to top">Top ↑</a>
 </body>
