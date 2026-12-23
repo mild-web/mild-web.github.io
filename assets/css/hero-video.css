@@ -122,9 +122,16 @@
 .hero-film a { color: #c7dafe; text-decoration: underline; text-underline-offset: 3px; }
 body.hero-film-open { overflow: hidden; }
 
+.hero-youtube { color: #fff; background: rgba(6, 13, 25, .65); }
+.hero-youtube:hover { color: #152033; }
+
+@media (max-width: 760px) {
+  .hero.hero-video { padding-bottom: 24px; }
+  .hero-actions { position: static; max-width: none; margin-top: 32px; gap: 10px 16px; }
+}
+
 @media (max-width: 640px) {
-  .hero.hero-video { min-height: 500px; padding-block: 52px 148px; }
+  .hero.hero-video { min-height: 500px; padding-top: 52px; }
   .hero-video h1 { font-size: clamp(28px, 7.5vw, 38px); }
-  .hero-actions { bottom: 24px; gap: 10px 16px; }
   .hero-film { padding: 10px; }
 }
